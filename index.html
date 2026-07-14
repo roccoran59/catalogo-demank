@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogos Flexi 2026 — Demank</title>
-  <meta name="description" content="Índice de catálogos Flexi Otoño Invierno 2026. Distribuidor autorizado Demank — Flexi, Escolar, PRO, Salud y colección completa.">
+  <title>Catálogos Flexi 2026 - Demank</title>
+  <meta name="description" content="Índice de catálogos Flexi Otoño Invierno 2026. Distribuidor autorizado Demank - Flexi, Escolar, PRO, Salud y colección completa.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -310,8 +310,47 @@
     .foot-in a:hover { color: var(--red); }
     .foot-in .sep { color: var(--line); }
 
+    /* ─────────── ANILLOS (capa premium, universo Demank) ─────────── */
+    .masthead { position: relative; overflow: hidden; }
+    .masthead .wrap { position: relative; z-index: 1; }
+    .dk-rings {
+      position: absolute; top: -70px; right: -110px;
+      width: 520px; height: 520px; pointer-events: none; z-index: 0;
+      opacity: .55; animation: dk-breathe 9s ease-in-out infinite;
+    }
+    .dk-rings span { position: absolute; inset: 0; margin: auto; border-radius: 50%; border: 1px solid var(--line); }
+    .dk-rings span:nth-child(1) { width: 520px; height: 520px; }
+    .dk-rings span:nth-child(2) { width: 380px; height: 380px; border-color: rgba(216,31,44,.20); border-style: dashed; animation: dk-spin 52s linear infinite; }
+    .dk-rings span:nth-child(3) { width: 240px; height: 240px; border-style: dashed; animation: dk-spin 40s linear infinite reverse; }
+    @keyframes dk-spin { to { transform: rotate(360deg); } }
+    @keyframes dk-breathe { 0%,100% { transform: scale(1); opacity: .5; } 50% { transform: scale(1.035); opacity: .62; } }
+
+    /* ─────────── PRE-FOOTER CTA (espeja las 5 páginas React) ─────────── */
+    .prefooter { border-top: 1px solid var(--line); background: var(--plate); }
+    .prefooter-in { padding: 3rem 0 3.2rem; text-align: center; }
+    .prefooter h2 {
+      font-family: 'Archivo', sans-serif; font-weight: 800; line-height: 1;
+      font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: -0.02em;
+      text-transform: uppercase; color: var(--ink);
+    }
+    .prefooter p { margin-top: 0.85rem; color: var(--mute); font-size: 0.95rem; }
+    .prefooter-actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+    .pf-btn {
+      font-family: 'Space Mono', monospace; font-size: 0.8rem; letter-spacing: 0.04em;
+      padding: 0.85rem 1.4rem; border-radius: 6px; text-decoration: none;
+      border: 1px solid var(--line); color: var(--ink);
+      transition: border-color .18s ease, background .18s ease, color .18s ease;
+    }
+    .pf-btn:hover { border-color: var(--ink); }
+    .pf-btn--wa { background: var(--red); border-color: var(--red); color: #fff; }
+    .pf-btn--wa:hover { filter: brightness(1.06); border-color: var(--red); }
+
     /* ─────────── RESPONSIVE ─────────── */
     @media (max-width: 640px) {
+      .dk-rings { width: 320px; height: 320px; top: -50px; right: -90px; }
+      .dk-rings span:nth-child(1) { width: 320px; height: 320px; }
+      .dk-rings span:nth-child(2) { width: 230px; height: 230px; }
+      .dk-rings span:nth-child(3) { width: 150px; height: 150px; }
       .grid { grid-template-columns: 1fr; }
       .brand-meta { margin-left: 0; flex-basis: 100%; text-align: left; }
       .logo-flexi { height: 50px; margin: -12px 0; }
@@ -324,6 +363,7 @@
     @media (prefers-reduced-motion: reduce) {
       .entry, .entry::before, .entry::after, .go, .go svg { transition: none; }
       .entry:hover, .entry:focus-visible { transform: none; }
+      .dk-rings, .dk-rings span { animation: none !important; }
     }
   </style>
 </head>
@@ -331,6 +371,7 @@
 
   <!-- MASTHEAD -->
   <header class="masthead">
+    <div class="dk-rings" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="wrap">
       <div class="brandbar">
         <img class="logo-demank" src="logo-demank.png" alt="Demank">
@@ -362,7 +403,7 @@
       <a class="entry" href="flexi.html" style="--seg:var(--c-flexi)">
         <span class="entry-tag">Línea principal</span>
         <span class="entry-name">Flexi</span>
-        <span class="entry-sub">Dama &amp; Caballero — calzado de moda.</span>
+        <span class="entry-sub">Dama &amp; Caballero - calzado de moda.</span>
         <span class="entry-foot">
           <span class="count"><b>93</b><span>Modelos</span></span>
           <span class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -372,7 +413,7 @@
       <a class="entry" href="escolar.html" style="--seg:var(--c-escolar)">
         <span class="entry-tag">Línea infantil</span>
         <span class="entry-name">Escolar</span>
-        <span class="entry-sub">Niño &amp; Niña — resistente para clases.</span>
+        <span class="entry-sub">Niño &amp; Niña - resistente para clases.</span>
         <span class="entry-foot">
           <span class="count"><b>27</b><span>Modelos</span></span>
           <span class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -413,6 +454,18 @@
 
     </div>
   </main>
+
+  <!-- PRE-FOOTER CTA -->
+  <section class="prefooter">
+    <div class="wrap prefooter-in">
+      <h2>Hablemos de tu pedido</h2>
+      <p>Distribuidor autorizado Flexi. Cotizaciones y pedidos por WhatsApp o correo.</p>
+      <div class="prefooter-actions">
+        <a class="pf-btn pf-btn--wa" href="https://wa.me/524427748888?text=Hola%2C%20quiero%20cotizar%20un%20pedido%20del%20cat%C3%A1logo%20Flexi" target="_blank" rel="noopener">WhatsApp +52 442 774 8888</a>
+        <a class="pf-btn" href="mailto:desarrollo.negocios@demank.com?subject=Cotizaci%C3%B3n%20de%20cat%C3%A1logo%20Flexi">desarrollo.negocios@demank.com</a>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <div class="wrap foot-in">
